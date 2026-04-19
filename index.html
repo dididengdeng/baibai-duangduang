@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ODYSSEY | 狗狗的艺术长廊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- 视觉基调与色彩美学 --- */
+        :root {
+            --bg-color: #EFEBE4; /* 燕麦色/高级灰暖底色 */
+            --text-main: #2C2A29; /* 极致黑，但不刺眼 */
+            --terracotta: #A65A4B; /* 赤陶土色，用于点缀和高光 */
+            --amber: #D4A373; /* 琥珀色 */
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden; /* 隐藏全局水平滚动条，使用内部滚动 */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- 首页：开幕序曲 --- */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 700;
+            line-height: 1;
+            margin: 0;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .hero-title span {
+            display: block;
+            font-style: italic;
+            color: var(--terracotta);
+            font-weight: 400;
+            font-size: 0.6em;
+            margin-top: -10px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 2rem;
+            max-width: 500px;
+            color: #555;
+        }
+
+        /* --- 核心架构：水平时间长廊 --- */
+        .gallery-wrapper {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            padding: 0 5vw;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin: 0;
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* 水平滚动容器 */
+        .horizontal-scroll-container {
+            display: flex;
+            gap: 4vw;
+            padding: 0 5vw;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .horizontal-scroll-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        /* --- 艺术排版：不规则相框 --- */
+        .art-card {
+            flex: 0 0 auto;
+            position: relative;
+            scroll-snap-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 设置不同的宽高比，打破常规网格 */
+        .size-portrait { width: 350px; height: 500px; }
+        .size-landscape { width: 600px; height: 400px; margin-top: 50px; }
+        .size-square { width: 400px; height: 400px; margin-top: -30px; }
+
+        /* 图片容器与前卫悬停动效 */
+        .image-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #ddd;
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) sepia(20%); /* 初始状态带有复古黑白质感 */
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+        }
+
+        /* 鼠标悬停：图片放大并恢复暖色调 */
+        .art-card:hover .image-wrapper img {
+            transform: scale(1.05);
+            filter: grayscale(0%) sepia(10%) contrast(1.1); 
+        }
+
+        /* 意识流文字排版 */
+        .card-caption {
+            position: absolute;
+            bottom: -3rem;
+            left: 2rem;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--terracotta);
+            z-index: 10;
+            background: var(--bg-color);
+            padding: 0.5rem 1rem;
+        }
+
+        .card-date {
+            position: absolute;
+            top: 2rem;
+            right: -2rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            transform: rotate(90deg);
+            transform-origin: left bottom;
+            color: var(--text-main);
+        }
+
+        .editorial-text {
+            width: 400px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .editorial-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* 提示滚动的小动画 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <h1 class="hero-title">
+            THE ODYSSEY
+            <span>Canine Muse</span>
+        </h1>
+        <p class="hero-subtitle">A visual journal of growth, instinct, and unfiltered elegance.</p>
+        <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section class="gallery-wrapper">
+        <div class="section-header">
+            <h2>Chapter I : The Awakening</h2>
+        </div>
+        
+        <div class="horizontal-scroll-container">
+            
+            <div class="art-card editorial-text">
+                <p>在赤陶色的午后，它完成了与碳水化合物的第365次博弈。这不是记录，这是一场关于生命张力的前卫展览。</p>
+            </div>
+
+            <div class="art-card size-portrait">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1974&auto=format&fit=crop" alt="Dog Portrait">
+                </div>
+                <div class="card-caption">First Glimpse</div>
+                <div class="card-date">OCT. 2023</div>
+            </div>
+
+            <div class="art-card size-landscape">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2069&auto=format&fit=crop" alt="Dog Running">
+                </div>
+                <div class="card-caption">Kinetic Energy</div>
+                <div class="card-date">DEC. 2023</div>
+            </div>
+
+            <div class="art-card editorial-text" style="width: 300px;">
+                <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--terracotta);">Wild & Free</h3>
+                <p>骨骼的延展，肌肉的苏醒。每一帧定格，都是光影的偏爱。</p>
+            </div>
+
+            <div class="art-card size-square">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=2064&auto=format&fit=crop" alt="Dog Detail">
+                </div>
+                <div class="card-caption">Texture</div>
+                <div class="card-date">FEB. 2024</div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        // 添加一个简单的高级交互：让水平滚动可以通过鼠标滚轮直接触发
+        const scrollContainer = document.querySelector('.horizontal-scroll-container');
+        
+        scrollContainer.addEventListener('wheel', (evt) => {
+            evt.preventDefault();
+            scrollContainer.scrollLeft += evt.deltaY * 2; // 调整滚动速度
+        });
+    </script>
+</body>
+</html>
